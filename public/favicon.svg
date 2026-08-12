@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- App logo mark: Schemes/Primary rounded square, white "C" (Roboto Medium) -->
+  <rect width="32" height="32" rx="9" fill="#5a5892"/>
+  <text x="16" y="22.5" text-anchor="middle" font-family="Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="500" fill="#ffffff">C</text>
+</svg>

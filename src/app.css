@@ -1,0 +1,409 @@
+/*
+ * App shell styles — Global Header, Top Menu, Left Nav, Page Header, Footer.
+ * Every color/size mirrors the CWAN-Exercise Figma frame "Desktop / 1440"
+ * (node 81:51245) and resolves to the tokens in components/DataGrid/tokens.css.
+ */
+
+:root {
+  /* Shell tokens not present in the grid's token sheet */
+  --color-primary-container: #e2dfff;    /* Schemes/Primary Container — avatar bg */
+  --color-on-primary-container: #0f0069; /* Schemes/On Primary Container — avatar text */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  color: var(--color-on-surface);
+  background: var(--color-surface-lowest); /* white, per Figma */
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.spacer {
+  flex: 1 0 0;
+  min-width: 1px;
+}
+
+/* ── Global Header (Figma: Global Header, 64px) ──────────────── */
+.gh {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 64px;
+  padding: 0 24px;
+  background: var(--color-surface-lowest);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.gh-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font: 500 15px/1 var(--font-family);
+  flex: none;
+}
+
+.gh-title {
+  margin: 0;
+  font: 500 16px/24px var(--font-family);
+  color: var(--color-on-surface);
+  white-space: nowrap;
+}
+
+.gh-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 320px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 8px;
+  background: var(--color-surface-lowest);
+  color: var(--color-on-surface);
+  flex: none;
+}
+
+.gh-search:focus-within {
+  border-color: var(--color-on-primary-fixed-variant);
+}
+
+.gh-search input {
+  border: none;
+  outline: none;
+  background: transparent;
+  flex: 1;
+  min-width: 0;
+  font: 400 14px/16px var(--font-family);
+  color: var(--color-on-surface);
+}
+
+.gh-search input::placeholder {
+  color: var(--color-on-surface-variant);
+}
+
+.gh-search input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.gh-iconbtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--color-on-surface);
+  flex: none;
+}
+
+.gh-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  font: 500 12px/1 var(--font-family);
+  flex: none;
+}
+
+/* ── Top Menu (Figma: Top Menu, 43px) ────────────────────────── */
+.tm {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 43px;
+  padding: 0 24px;
+  background: var(--color-surface-lowest);
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+.tm-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  padding-top: 12px;
+  height: 100%;
+  text-decoration: none;
+}
+
+.tm-label {
+  font: 400 14px/20px var(--font-family);
+  color: var(--color-on-surface-variant);
+  white-space: nowrap;
+}
+
+.tm-bar {
+  height: 3px;
+  width: 100%;
+  border-radius: 2px;
+  background: transparent;
+}
+
+.tm-item.active .tm-label {
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.tm-item.active .tm-bar {
+  background: var(--color-primary);
+}
+
+/* ── Body layout ─────────────────────────────────────────────── */
+.app-body {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  min-height: 0;
+}
+
+/* ── Left Nav (Figma: Left Nav, 216px) ───────────────────────── */
+.ln {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 216px;
+  padding: 16px 12px;
+  background: var(--color-surface-lowest);
+  border-right: 1px solid var(--color-outline-variant);
+  flex: none;
+}
+
+.ln-section {
+  margin: 0;
+  padding: 8px 0 4px 12px;
+  font: 500 11px/16px var(--font-family);
+  letter-spacing: 0.8px;
+  color: var(--color-on-surface-variant);
+}
+
+.ln-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font: 400 14px/20px var(--font-family);
+  color: var(--color-on-surface-variant);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ln-item:hover {
+  background: var(--color-surface-container);
+}
+
+.ln-item.active {
+  background: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  font-weight: 500;
+}
+
+.ln-divider {
+  height: 1px;
+  width: 100%;
+  background: var(--color-outline-variant);
+}
+
+/* ── Content + Page Header (Figma: Content / Page Header) ────── */
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 0 36px 36px;
+}
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 0 16px 12px;
+}
+
+.breadcrumb {
+  margin: 0;
+  font: 400 12px/16px var(--font-family);
+  color: var(--color-on-surface-variant);
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.page-title {
+  margin: 0;
+  font: 500 22px/28px var(--font-family);
+  color: var(--color-on-surface);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 18px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font: 500 14px/20px var(--font-family);
+  cursor: pointer;
+  white-space: pre;
+}
+
+/* The grid's canvas defaults (1160px cap, 420px scroll) are overridable via
+   its sizing variables; the page runs full-width with all 20 rows visible */
+.content .dg {
+  --dg-max-width: none;
+  --dg-scroll-max-height: none;
+}
+
+/* ── Footer (Figma: Footer, 40px) ────────────────────────────── */
+.ft {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 24px;
+  background: var(--color-surface-low);
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.ft p {
+  margin: 0;
+  font: 400 12px/16px var(--font-family);
+  color: var(--color-on-surface-variant);
+  white-space: nowrap;
+}
+
+/* ── Responsive shell ────────────────────────────────────────────
+   ≥1024px: full desktop layout (Figma: Desktop / 1440)
+   640–1024px: left nav collapses to an icon rail
+   <640px: nav moves into a hamburger drawer, top menu scrolls,
+           header condenses; the grid handles its own breakpoints */
+
+/* Hamburger — hidden until the drawer breakpoint */
+.gh-menu { display: none; }
+
+/* Nav drawer (mobile) */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(27, 27, 37, 0.4); /* On Surface at 40% */
+  z-index: 90;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 280px;
+  background: var(--color-surface-lowest);
+  box-shadow: var(--elevation-menu);
+  overflow-y: auto;
+  z-index: 100;
+}
+
+/* Inside the drawer the nav always renders full-width with labels,
+   regardless of the rail/hidden rules below */
+.drawer .ln {
+  display: flex;
+  width: 100%;
+  border-right: none;
+}
+
+.drawer .ln-section { display: block; }
+.drawer .ln-label { display: inline; }
+
+.drawer .ln-item {
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 0 12px;
+}
+
+@media (max-width: 1024px) {
+  .gh-search { width: 220px; }
+
+  .content { padding: 0 20px 24px; }
+
+  /* Icon rail: icons stay put, labels and section headers go */
+  .ln {
+    width: 64px;
+    padding: 16px 8px;
+  }
+
+  .ln-section { display: none; }
+  .ln-label { display: none; }
+
+  .ln-item {
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .gh {
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  .gh-menu { display: flex; }
+  .gh-search { display: none; }
+
+  /* Title may ellipsize instead of forcing overflow */
+  .gh-title {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ln { display: none; } /* rail hidden — hamburger drawer instead */
+
+  .tm {
+    overflow-x: auto;
+    gap: 20px;
+    padding: 0 16px;
+  }
+
+  .content { padding: 0 12px 16px; }
+
+  .page-header { padding: 16px 4px 12px; }
+
+  .title-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ft {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gh-settings { display: none; } /* still reachable via nav → Settings */
+}
