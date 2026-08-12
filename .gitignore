@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.vite/
+.DS_Store
+
+# Local tooling
+.claude/
+
+# Reference clone of the component library (its own repo:
+# https://github.com/gulshanramesh/cwan-storybook)
+cwan-storybook/
